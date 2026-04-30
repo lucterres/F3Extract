@@ -1,0 +1,5 @@
+numpy==2.4.4
+Pillow==12.1.1
+tqdm==4.67.3
+segyio==1.9.14
+isort==8.0.1

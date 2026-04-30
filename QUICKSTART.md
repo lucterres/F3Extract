@@ -1,16 +1,24 @@
 # Quickstart
 
-## 1) Rodar com o split do paper (196/50 por crossline)
+## 1) Preparar ambiente (uma vez)
+
+No PowerShell, na pasta do projeto:
 
 ```powershell
-& "D:\0Code\_phdSeismic\F3Extract\.venv\Scripts\python.exe" extract_tiles.py `
+& ".\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+```
+
+## 2) Rodar com o split do paper (196/50 por crossline)
+
+```powershell
+& ".\.venv\Scripts\python.exe" extract_tiles.py `
   --segy "D:\dataset\F3_Demo_2023\F3_Demo_2023\Rawdata\Seismic_data.sgy" `
   --out tiles_paper_split `
   --paper-split `
   --save-png
 ```
 
-## 2) Visualizar tiles PNG
+## 3) Visualizar tiles PNG
 
 Exemplo de pasta gerada:
 
@@ -21,12 +29,12 @@ Abra qualquer imagem, por exemplo:
 
 - `tiles_paper_split\train\png\tile_000000.png`
 
-## 3) Opções úteis
+## 4) Opções úteis
 
 Desligar rotação de 90 graus:
 
 ```powershell
-& "D:\0Code\_phdSeismic\F3Extract\.venv\Scripts\python.exe" extract_tiles.py `
+& ".\.venv\Scripts\python.exe" extract_tiles.py `
   --segy "D:\dataset\F3_Demo_2023\F3_Demo_2023\Rawdata\Seismic_data.sgy" `
   --out tiles_no_rot `
   --paper-split `
@@ -37,7 +45,7 @@ Desligar rotação de 90 graus:
 Modo uniforme customizado:
 
 ```powershell
-& "D:\0Code\_phdSeismic\F3Extract\.venv\Scripts\python.exe" extract_tiles.py `
+& ".\.venv\Scripts\python.exe" extract_tiles.py `
   --segy "D:\dataset\F3_Demo_2023\F3_Demo_2023\Rawdata\Seismic_data.sgy" `
   --out tiles_uniform_custom `
   --split-mode uniform `
