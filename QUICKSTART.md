@@ -54,3 +54,32 @@ Modo uniforme customizado:
   --test-count 50 `
   --save-png
 ```
+
+## 5) Upscale de tiles aleatórios (NetherlandsF3)
+
+Seleciona 50 imagens PNG aleatórias de `tiles_inlines` e salva versões 101×101 em `tiles_inlines_upscaled`:
+
+```powershell
+& ".\.venv\Scripts\python.exe" upscale_random_tiles.py
+```
+
+Parâmetros opcionais:
+
+| Argumento | Padrão | Descrição |
+|---|---|---|
+| `--src` | `D:\dataset\NetherlandsF3\tiles_inlines` | Pasta de origem com PNGs |
+| `--out` | `D:\dataset\NetherlandsF3\tiles_inlines_upscaled` | Pasta de saída |
+| `--num-images` | `50` | Quantidade de imagens a amostrar |
+| `--size` | `101` | Lado da imagem de saída (pixels) |
+| `--seed` | _(nenhuma)_ | Semente para amostragem reprodutível |
+
+Exemplo com seed e tamanho customizados:
+
+```powershell
+& ".\.venv\Scripts\python.exe" upscale_random_tiles.py `
+  --src "D:\dataset\NetherlandsF3\tiles_inlines" `
+  --out "D:\dataset\NetherlandsF3\tiles_inlines_upscaled" `
+  --num-images 50 `
+  --size 101 `
+  --seed 42
+```
