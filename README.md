@@ -73,7 +73,32 @@ Pipeline em Python para extrair tiles sísmicos do dataset Netherlands Offshore 
     png/   # quando --save-png
 ```
 
+## Diretórios gerados
+
+| Diretório | Finalidade | Treino | Teste | Tamanho | PNG |
+|---|---|---|---|---|---|
+| `tiles_paper_split/` | Dataset principal — protocolo do paper | 392 tiles | 100 tiles | 256×256 | ✓ |
+| `tiles_paper_split/cut101x101/` | Recortes 101×101 a partir do treino (4 por imagem, 75 imagens, seed 42) | 300 crops | — | 101×101 | ✓ |
+| `tiles_smoke/` | Smoke test básico (sem PNG) | 3 tiles | 3 tiles | 256×256 | ✗ |
+| `tiles_smoke_png/` | Smoke test com exportação PNG | 3 tiles | 3 tiles | 256×256 | ✓ |
+| `tiles_smoke_rot90/` | Smoke test com rotação 90° e PNG | 3 tiles | 3 tiles | 256×256 | ✓ |
+| `tiles_uniform_smoke/` | Smoke test do modo split uniforme | 4 tiles | 2 tiles | 256×256 | ✓ |
+
+> **Nota:** os diretórios `tiles_smoke*` servem apenas para validar o pipeline; não devem ser usados em experimentos reais.
+
+### Como os recortes `cut101x101` foram gerados
+
+75 imagens sorteadas aleatoriamente (seed 42) de `tiles_paper_split/train/png`, com 4 recortes fixos por imagem:
+
+| Quadrante | Offset (linha, coluna) |
+|---|---|
+| `_q0` | (0, 0) — superior-esquerdo |
+| `_q1` | (0, 155) — superior-direito |
+| `_q2` | (155, 0) — inferior-esquerdo |
+| `_q3` | (155, 155) — inferior-direito |
+
 ## Observações
 
 - O script suporta SEG-Y com bins faltantes; esses pontos são tratados durante a normalização.
 - Para reproduzir exatamente seus últimos experimentos, use `--paper-split --save-png`.
+- Os recortes `cut101x101` foram gerados com `upscale_random_tiles.py` (crop direto, sem redimensionamento).
